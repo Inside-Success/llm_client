@@ -137,6 +137,23 @@
     },
     {
       "api_key_env": "OPENROUTER_API_KEY",
+      "context": 200000,
+      "cost": 0.2,
+      "intelligence": 30,
+      "litellm_id": "openrouter/anthropic/claude-haiku-5.5",
+      "name": "claude-haiku-5.5-openrouter",
+      "native_structured_output": true,
+      "provider": "openrouter",
+      "speed": 153,
+      "structured_output": true,
+      "tags": [
+        "manual-selection",
+        "openrouter",
+        "reasoning"
+      ]
+    },
+    {
+      "api_key_env": "OPENROUTER_API_KEY",
       "context": 1050000,
       "cost": 1.5,
       "intelligence": 38,
