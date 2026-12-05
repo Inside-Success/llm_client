@@ -501,3 +501,16 @@ def test_unreviewed_banned_route_is_refused_even_with_a_justification() -> None:
                 [model],
                 justification="benchmark-selected for a downstream consumer",
             )
+
+
+def test_claude_haiku_55_is_allowlisted_with_explicit_effort() -> None:
+    assert "openrouter/anthropic/claude-haiku-5.5" in SHARED_EXECUTION_MODELS
+    for effort in ("none", "low", "medium", "high"):
+        decision = evaluate_model_execution_policy(
+            ["openrouter/anthropic/claude-haiku-5.5"],
+            justification="extraction and bounded classification default",
+            reasoning_effort=effort,
+        )
+        assert decision.selected_models == ["openrouter/anthropic/claude-haiku-5.5"]
+        assert decision.reasoning_policy.effort == effort
+

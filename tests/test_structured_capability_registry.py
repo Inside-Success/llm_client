@@ -253,3 +253,17 @@ class TestOpenRouterGpt6Luna:
         assert "manual-selection" in entry["tags"]
         assert "default" not in entry["tags"]
         assert not [tag for tag in entry["tags"] if tag.startswith("tier-")]
+
+
+class TestOpenRouterClaudeHaiku55:
+    """claude-haiku-5.5 is a curated native-schema route on OpenRouter."""
+
+    def test_registry_declares_native_schema(self):
+        assert supports_native_structured_output("openrouter/anthropic/claude-haiku-5.5") is True
+        assert supports_structured_output("openrouter/anthropic/claude-haiku-5.5") is True
+
+    def test_capability_check_does_not_consult_litellm(self):
+        with patch("litellm.supports_response_schema", return_value=False) as litellm_map:
+            assert _model_supports_native_schema("openrouter/anthropic/claude-haiku-5.5") is True
+            litellm_map.assert_not_called()
+

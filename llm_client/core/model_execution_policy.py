@@ -51,6 +51,7 @@ SHARED_EXECUTION_MODELS: frozenset[str] = frozenset(
     {
         DEFAULT_EXECUTION_MODEL,
         DEFAULT_EXECUTION_EMBEDDING_MODEL,
+        "openrouter/anthropic/claude-haiku-5.5",
         "openrouter/deepseek/deepseek-v4-flash",
         "openrouter/deepseek/deepseek-chat",
         "openrouter/inception/mercury-2",
@@ -136,6 +137,12 @@ _CODEX_SOURCE = "llm_client Codex SDK/CLI adapter contract"
 # translation. Routes without an effort-selection surface are intentionally
 # absent and remain subject to provider parameter validation.
 REASONING_CAPABILITIES: dict[str, ReasoningCapability] = {
+    "openrouter/anthropic/claude-haiku-5.5": _reasoning_capability(
+        {"none", "low", "medium", "high"},
+        mandatory=False,
+        observed_default="high",
+        source="OpenRouter GET /api/v1/models observed 2026-12-05",
+    ),
     "openrouter/deepseek/deepseek-v4-flash": _reasoning_capability(
         {"none", "high", "xhigh"},
         mandatory=False,
