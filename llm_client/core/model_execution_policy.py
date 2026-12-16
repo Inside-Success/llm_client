@@ -143,6 +143,12 @@ REASONING_CAPABILITIES: dict[str, ReasoningCapability] = {
         observed_default="high",
         source="OpenRouter GET /api/v1/models observed 2026-12-05",
     ),
+    "openrouter/z-ai/glm-5.3:free": _reasoning_capability(
+        {"low", "high"},
+        mandatory=True,
+        observed_default="max",
+        source="OpenRouter GET /api/v1/models observed 2026-12-16",
+    ),
     "openrouter/deepseek/deepseek-v4-flash": _reasoning_capability(
         {"none", "high", "xhigh"},
         mandatory=False,
