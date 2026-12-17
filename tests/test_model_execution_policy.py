@@ -514,3 +514,12 @@ def test_claude_haiku_55_is_allowlisted_with_explicit_effort() -> None:
         assert decision.selected_models == ["openrouter/anthropic/claude-haiku-5.5"]
         assert decision.reasoning_policy.effort == effort
 
+
+def test_free_glm_53_is_a_company_route_with_mandatory_reasoning() -> None:
+    model = "openrouter/z-ai/glm-5.3:free"
+    assert model not in SHARED_EXECUTION_MODELS
+    decision = evaluate_model_execution_policy(
+        [model, "openrouter/openai/gpt-6-luna"], justification="Team-Brains session records", reasoning_effort="low")
+    assert decision.reasoning_policy.effort == "low"
+    with pytest.raises(LLMConfigurationError):
+        evaluate_model_execution_policy([model], justification="x", reasoning_effort="none")

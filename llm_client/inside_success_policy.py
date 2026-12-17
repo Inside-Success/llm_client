@@ -37,6 +37,10 @@ INSIDE_SUCCESS_ADDITIONAL_EXECUTION_MODELS: frozenset[str] = frozenset(
         "openrouter/openai/gpt-5.4-mini",  # model-policy: allow-raw-model
         "openrouter/openai/gpt-5.4-nano",  # model-policy: allow-raw-model
         "openrouter/openai/gpt-5.5",  # model-policy: allow-raw-model
+        # Team-Brains session records (Dagim, 2026-12-16). Free, and the only free long-context
+        # chat route on OpenRouter's zero-retention list that day; callers must send
+        # zero_data_retention=True. Other free routes may train on prompts: do not add them.
+        "openrouter/z-ai/glm-5.3:free",  # model-policy: allow-raw-model
     }
 )
 

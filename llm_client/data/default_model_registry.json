@@ -137,6 +137,23 @@
     },
     {
       "api_key_env": "OPENROUTER_API_KEY",
+      "context": 1048576,
+      "cost": 0.0,
+      "intelligence": 30,
+      "litellm_id": "openrouter/z-ai/glm-5.3:free",
+      "name": "glm-5.3-free-openrouter",
+      "native_structured_output": true,
+      "provider": "openrouter",
+      "speed": 50,
+      "structured_output": true,
+      "tags": [
+        "manual-selection",
+        "openrouter",
+        "reasoning"
+      ]
+    },
+    {
+      "api_key_env": "OPENROUTER_API_KEY",
       "context": 200000,
       "cost": 0.2,
       "intelligence": 30,

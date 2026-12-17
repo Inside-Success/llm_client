@@ -27,6 +27,7 @@ EXPECTED_ADDITIONAL_ROUTES = {
     "openrouter/openai/gpt-5.4-mini",
     "openrouter/openai/gpt-5.4-nano",
     "openrouter/openai/gpt-5.5",
+    "openrouter/z-ai/glm-5.3:free",
 }
 
 
